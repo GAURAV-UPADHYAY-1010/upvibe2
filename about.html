@@ -1,0 +1,435 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About Upvibe</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Arial', sans-serif;
+            line-height: 1.6;
+            color: #fff;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        .bg-particles {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            overflow: hidden;
+        }
+
+        .particle {
+            position: absolute;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+            animation: float 6s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0px) rotate(0deg); }
+            50% { transform: translateY(-20px) rotate(180deg); }
+        }
+
+        header {
+            background: rgba(0, 0, 0, 0.1);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            transition: all 0.3s ease;
+        }
+
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem 5%;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 1.8rem;
+            font-weight: bold;
+            color: #fff;
+            text-decoration: none;
+        }
+
+        .logo img {
+            width: 40px;
+            height: 40px;
+            border-radius: 8px;
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+        }
+
+        .nav-links a {
+            color: #fff;
+            text-decoration: none;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            position: relative;
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: linear-gradient(90deg, #ff6b6b, #4ecdc4);
+            transition: width 0.3s ease;
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        .auth-buttons {
+            display: flex;
+            gap: 1rem;
+        }
+
+        .btn-secondary {
+            padding: 0.5rem 1.5rem;
+            background: transparent;
+            border: 2px solid rgba(255, 255, 255, 0.3);
+            color: #fff;
+            border-radius: 25px;
+            text-decoration: none;
+            transition: all 0.3s ease;
+        }
+
+        .btn-secondary:hover {
+            background: rgba(255, 255, 255, 0.1);
+            transform: translateY(-2px);
+        }
+
+        .btn-primary {
+            padding: 0.5rem 1.5rem;
+            background: linear-gradient(135deg, #ff6b6b, #4ecdc4);
+            border: none;
+            color: #fff;
+            border-radius: 25px;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.3);
+        }
+
+        main {
+            padding-top: 100px; /* Adjusted for fixed header */
+        }
+        
+        .about-section, .stakeholders-section {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 4rem 5%;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+            color: #fff;
+        }
+
+        .section-subtitle {
+            text-align: center;
+            font-size: 1.2rem;
+            color: #e0e0e0;
+            margin-bottom: 3rem;
+            max-width: 800px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .about-content {
+            background: rgba(0, 0, 0, 0.2);
+            backdrop-filter: blur(15px);
+            border-radius: 20px;
+            padding: 2rem;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .about-content h3 {
+            font-size: 1.8rem;
+            margin-bottom: 1rem;
+            color: #4ecdc4;
+        }
+
+        .about-content p {
+            margin-bottom: 1rem;
+            line-height: 1.8;
+            color: #d0d0d0;
+        }
+
+        .stakeholder-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+        }
+
+        .stakeholder-card {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: 20px;
+            padding: 2rem;
+            text-align: center;
+            transition: all 0.3s ease;
+            overflow: hidden;
+        }
+
+        .stakeholder-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+        }
+
+        .stakeholder-img {
+            width: 120px;
+            height: 120px;
+            border-radius: 50%;
+            margin: 0 auto 1.5rem;
+            border: 3px solid #4ecdc4;
+            object-fit: cover;
+        }
+
+        .stakeholder-name {
+            font-size: 1.5rem;
+            font-weight: bold;
+            margin-bottom: 0.5rem;
+            color: #fff;
+        }
+
+        .stakeholder-role {
+            font-size: 1rem;
+            color: #4ecdc4;
+            margin-bottom: 1rem;
+        }
+
+        .stakeholder-bio {
+            color: #d0d0d0;
+            font-size: 0.9rem;
+        }
+
+        footer {
+            background: rgba(0, 0, 0, 0.3);
+            backdrop-filter: blur(20px);
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            padding: 3rem 5% 2rem;
+            margin-top: 4rem;
+        }
+
+        .footer-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+        }
+
+        .footer-section h3 {
+            margin-bottom: 1rem;
+            color: #fff;
+            font-size: 1.2rem;
+        }
+
+        .footer-section p, .footer-section a {
+            color: #d0d0d0;
+            text-decoration: none;
+            margin-bottom: 0.5rem;
+            display: block;
+            transition: color 0.3s ease;
+        }
+
+        .footer-section a:hover {
+            color: #4ecdc4;
+        }
+
+        .social-links {
+            display: flex;
+            gap: 1rem;
+            margin-top: 1rem;
+        }
+
+        .social-links a {
+            font-size: 1.2rem;
+            width: 40px;
+            height: 40px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s ease;
+        }
+
+        .social-links a:hover {
+            background: linear-gradient(135deg, #ff6b6b, #4ecdc4);
+            transform: translateY(-2px);
+        }
+
+        .footer-bottom {
+            text-align: center;
+            padding-top: 2rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            color: #a0a0a0;
+            margin-top: 2rem;
+        }
+        
+    </style>
+</head>
+<body>
+
+    <div class="bg-particles"></div>
+
+    <header>
+        <nav>
+            <a href="index.html" class="logo">
+                <img src="Upvibe Logo Design Concept.png" alt="Upvibe Logo">
+                <span>Upvibe</span>
+            </a>
+            <ul class="nav-links">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="explore.html">Explore</a></li>
+                <li><a href="about.html">About</a></li>
+                <li><a href="contact.html">Contact</a></li>
+            </ul>
+            <div class="auth-buttons">
+                <a href="signin.html" class="btn-secondary">Sign In</a>
+                <a href="join.html" class="btn-primary">Join Now</a>
+            </div>
+        </nav>
+    </header>
+
+    <main>
+        <section class="about-section">
+            <h1 class="section-title">About Upvibe</h1>
+            <p class="section-subtitle">We are the architects of connection, building a world where innovative ideas are not just born, but given the wings to soar.</p>
+            <div class="about-content">
+                <h3>Our Mission</h3>
+                <p>Upvibe's core mission is to democratize the startup ecosystem. We believe that a great idea can come from anywhere, and our platform is dedicated to breaking down the traditional barriers to entry for founders, investors, and contributors. We aim to create a transparent, efficient, and collaborative environment where innovation flourishes.</p>
+                <h3>Our Story</h3>
+                <p>Born from a shared frustration with the fragmented and often opaque world of early-stage ventures, Upvibe was founded in 2024 by a team of entrepreneurs, developers, and investors. We saw a need for a centralized hub where creative minds could connect with the resources and people necessary to turn their visions into reality. After months of development and community feedback, Upvibe was launched to empower the next generation of pioneers.</p>
+            </div>
+        </section>
+
+        <section class="stakeholders-section">
+            <h2 class="section-title">Meet the Stakeholders</h2>
+            <p class="section-subtitle">We are a team of passionate innovators, dedicated to building the future of startup collaboration.</p>
+            <div class="stakeholder-grid">
+                
+                <div class="stakeholder-card">
+                    <img src="gauravupadhyay.jpeg" alt="Stakeholder 1" class="stakeholder-img">
+                    <h3 class="stakeholder-name">Gaurav Upadhyay</h3>
+                    <p class="stakeholder-role">Founder & CEO</p>
+                    <p class="stakeholder-bio">A serial entrepreneur with a passion for disruptive technology and a drive to empower fellow innovators.</p>
+                </div>
+
+                <div class="stakeholder-card">
+                    <img src="madhu.jpeg" alt="Stakeholder 2" class="stakeholder-img">
+                    <h3 class="stakeholder-name">Madhugoud</h3>
+                    <p class="stakeholder-role">Lead Investor</p>
+                    <p class="stakeholder-bio">An experienced venture capitalist with a keen eye for promising startups in the tech and health sectors.</p>
+                </div>
+
+                <div class="stakeholder-card">
+                    <img src="hameed.jpeg" alt="Stakeholder 3" class="stakeholder-img">
+                    <h3 class="stakeholder-name">Abdul Hameed</h3>
+                    <p class="stakeholder-role">Head of Product</p>
+                    <p class="stakeholder-bio">A product visionary dedicated to creating a seamless and intuitive user experience for the Upvibe community.</p>
+                </div>
+
+                
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="footer-content">
+            <div class="footer-section">
+                <h3>Upvibe</h3>
+                <p>Where bold ideas meet their tribe. Connecting entrepreneurs, investors, and contributors in a dynamic ecosystem of innovation.</p>
+                <div class="social-links">
+                    <a href="#">📘</a>
+                    <a href="#">🐦</a>
+                    <a href="#">💼</a>
+                    <a href="#">📸</a>
+                </div>
+            </div>
+            <div class="footer-section">
+                <h3>For Founders</h3>
+                <a href="#">Submit Your Idea</a>
+                <a href="#">Funding Guide</a>
+                <a href="#">Success Stories</a>
+                <a href="#">Founder Resources</a>
+            </div>
+            <div class="footer-section">
+                <h3>For Investors</h3>
+                <a href="#">Browse Startups</a>
+                <a href="#">Investment Tools</a>
+                <a href="#">Market Insights</a>
+                <a href="#">Portfolio Management</a>
+            </div>
+            <div class="footer-section">
+                <h3>For Contributors</h3>
+                <a href="#">Find Opportunities</a>
+                <a href="#">Skill Matching</a>
+                <a href="#">Project Updates</a>
+                <a href="#">Community Forum</a>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>© 2025 Upvibe. All rights reserved. | Privacy Policy | Terms of Service</p>
+        </div>
+    </footer>
+
+    <script>
+        // Script for animated particles
+        document.addEventListener('DOMContentLoaded', () => {
+            const bgParticles = document.querySelector('.bg-particles');
+            const particleCount = 50;
+            for (let i = 0; i < particleCount; i++) {
+                const particle = document.createElement('div');
+                particle.classList.add('particle');
+                const size = Math.random() * 15 + 5;
+                particle.style.width = `${size}px`;
+                particle.style.height = `${size}px`;
+                particle.style.left = `${Math.random() * 100}%`;
+                particle.style.top = `${Math.random() * 100}%`;
+                particle.style.animationDuration = `${Math.random() * 5 + 5}s`;
+                particle.style.animationDelay = `${Math.random() * 5}s`;
+                bgParticles.appendChild(particle);
+            }
+        });
+    </script>
+
+</body>
+</html>
